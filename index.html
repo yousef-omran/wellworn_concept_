@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wellworn: a wardrobe-styling portfolio project by Yousef Omran.">
+<meta name="theme-color" content="#F7F3EE">
+<title>Wellworn — Ask your closet</title>
+<style>
+:root{color-scheme:light;--paper:#f7f3ee;--label:#e9dcc3;--ink:#1b2440;--body:#4a4744;--line:#d3c6b3;--serif:Georgia,serif;--sans:system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--sans)}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
+h1{font-size:clamp(3rem,7.5vw,7rem);letter-spacing:-.07em}h2{font-size:clamp(2.35rem,5vw,4.5rem);letter-spacing:-.055em}h3{font-size:1.48rem}
+p{max-width:58ch}img,svg{display:block;max-width:100%}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.section{padding-block:clamp(55px,8vw,105px)}.eyebrow{font:700 .72rem/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}.eyebrow+h2{margin:.65rem 0 1rem}
+.skip{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);padding:.65rem}.skip:not(:focus),.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{border-bottom:1px solid var(--line)}.nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:10px}.wordmark{font:2.15rem/.95 var(--serif);font-style:italic;letter-spacing:-.07em;text-decoration:none}
+nav{display:flex;gap:1rem;flex-wrap:wrap}nav a,.actions a,.footer-links a{font-size:.88rem;font-weight:650;text-underline-offset:.25em}
+.button{display:inline-block;background:var(--ink);color:var(--paper);padding:.72rem 1rem;border-radius:.25rem;text-decoration:none;font-weight:700}.button:hover{background:#2b3963}
+.hero{background:radial-gradient(ellipse at 76% 55%,#d8c4a3,#e9dcc3 50%,#f1e8db)}.hero-inner{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:clamp(30px,6vw,85px)}
+.hero p:not(.eyebrow){margin:1.4rem 0;color:var(--body);font-size:1.08rem}.hero h1{margin-top:1rem}.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.plate{position:relative;isolation:isolate;display:grid;place-items:center;padding:20px 14px 35px}.plate::before{content:"";position:absolute;z-index:-1;width:95%;aspect-ratio:1;border:1px dashed #937d5e;border-radius:50%}
+.phone{width:min(265px,85%);border:8px solid var(--ink);border-radius:29px;background:var(--paper);padding:14px;box-shadow:13px 20px 28px #3d2c2640;transform:rotate(-5deg)}.phone h3{font-size:1.75rem;margin:.4rem 0}.phone .eyebrow{font-size:.63rem}
+.tag{position:absolute;bottom:9px;right:0;background:#f4e8d2;border:1px dashed #917c61;padding:9px 12px;transform:rotate(8deg);font:italic 1.3rem var(--serif)}
+.strip{border-block:1px solid var(--line);background:var(--label);padding:.9rem 0}.strip .wrap{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.5rem}.card{min-width:0;border:1px solid var(--line);border-radius:.3rem;background:#fcf9f3;overflow:hidden}.card-copy{padding:1rem}.card-copy p{margin-top:.55rem;color:var(--body)}
+.demo{background:var(--ink);color:var(--paper)}.demo-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(25px,6vw,80px);align-items:center}.demo form{margin-block:1rem}.demo .note{color:#e9dcc3}.board{background:var(--label);color:var(--ink);padding:clamp(12px,3vw,27px);border-radius:.35rem;box-shadow:8px 8px 0 #101728}.board h3{font-size:clamp(1.6rem,4vw,3rem);margin:.5rem 0}
+.art-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.28rem;margin-top:.8rem}.art-tile{display:grid;place-content:center;background:#e3d4bd;border-radius:.2rem;min-width:0}.art-tile svg{width:100%;height:auto}.art-tile figcaption{padding:0 .28rem .5rem;text-align:center;font-size:.72rem;font-weight:650;overflow-wrap:anywhere}.library-art{background:#eadfce;display:grid;place-items:center}.library-art svg{width:min(100%,190px)}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.field{display:grid;gap:.3rem;min-width:0}.field label{font-weight:700;font-size:.83rem}.field input,.field select{width:100%;min-height:44px;border:1px solid #8a7a65;border-radius:.25rem;padding:.55rem .65rem;background:#fffaf2;color:var(--ink);font:inherit}.field input{max-width:100%}.note{font-size:.85rem;color:var(--body)}
+.alt{background:#eee3d2;border-block:1px solid var(--line)}.empty{grid-column:1/-1;padding:1rem;border:1px dashed #8a7a65;border-radius:.25rem}.price{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}.price h3{font-size:2rem}
+details{border-bottom:1px solid var(--line);max-width:750px;padding:.8rem 0}summary{cursor:pointer;font-weight:700}details p{margin:.6rem 0;color:var(--body)}
+footer{background:var(--ink);color:var(--paper);padding:2rem 0}footer p{margin:.7rem 0}.footer-links{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:700px){.hero-inner,.demo-grid{grid-template-columns:1fr}.plate{max-width:370px;margin-inline:auto}.nav nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:.65rem}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.wrap{width:calc(100% - 28px)}.steps,.price{grid-template-columns:1fr}.card-copy{padding:.65rem}.card-copy h3{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#main">wellworn</a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a><a href="#lookbook">Lookbook</a><a href="#library">Library</a>
+    </nav>
+    <a class="button" href="#demo">Try the demo ↗</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero section" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">✦ The digital wardrobe</p>
+        <h1 id="hero-title">What to wear?<br><em>Ask your closet.</em></h1>
+        <p>Add your clothes once. Pick a style and a mood. Wellworn builds the outfit from what you already own.</p>
+        <div class="actions"><a class="button" href="#demo">Try the demo ↗</a><a href="#how">See how it works ↓</a></div>
+      </div>
+      <figure class="plate">
+        <div class="phone">
+          <p class="eyebrow">9:41 · Wellworn</p>
+          <h3>Today’s outfit</h3>
+          <p class="eyebrow">The slow morning / 01</p>
+          <div id="hero-art" class="art-row"></div>
+        </div>
+        <figcaption class="tag">Wear it again.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="strip"><div class="wrap eyebrow"><span>01 / Shop your closet</span><span>02 / Dress for your mood</span><span>03 / Wear on repeat</span></div></div>
+
+  <section class="section wrap" id="how" aria-labelledby="how-title">
+    <p class="eyebrow">01 / How it works</p>
+    <h2 id="how-title">Good outfits.<br><em>Already in your closet.</em></h2>
+    <div class="cards steps">
+      <article class="card card-copy"><p class="eyebrow">01 / Collect</p><h3>Add your clothes</h3><p>Start with everyday pieces like favorite jeans and the jacket you always reach for. This demo already has a sample closet.</p></article>
+      <article class="card card-copy"><p class="eyebrow">02 / Choose</p><h3>Set the tone</h3><p>Pick a style for where you’re going and a mood for how you want to feel.</p></article>
+      <article class="card card-copy"><p class="eyebrow">03 / Repeat</p><h3>Wear your own</h3><p>See familiar pieces in a new combination, then try another mood for a different look.</p></article>
+    </div>
+  </section>
+
+  <section class="demo section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap demo-grid">
+      <div>
+        <p class="eyebrow">02 / The fitting room</p><h2 id="demo-title">A fit for<br><em>how you feel.</em></h2>
+        <p>Choose a style and a mood to see an outfit from the sample closet.</p>
+        <form id="outfit">
+          <div class="controls">
+            <div class="field"><label for="style">Style</label><select id="style"><option>Off-duty</option><option>Tailored</option><option>Streetwear</option></select></div>
+            <div class="field"><label for="mood">Mood</label><select id="mood"><option>Easy</option><option>Focused</option><option>Bold</option></select></div>
+          </div>
+        </form>
+        <p class="note">Nine curated looks, not live AI recommendations.</p>
+        <noscript><p>This demo needs JavaScript to change outfits and filter results.</p></noscript>
+      </div>
+      <div class="board">
+        <p class="eyebrow" id="outfit-number">Look 01 / 09</p>
+        <h3 id="outfit-title">The slow morning</h3>
+        <p id="outfit-note">Soft contrast, easy layers, nowhere to rush.</p>
+        <div id="outfit-art" class="art-row"></div>
+        <p id="outfit-status" role="status" class="sr-only"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="features-title">
+    <p class="eyebrow">03 / Product concepts</p><h2 id="features-title">The details make <em>the outfit.</em></h2>
+    <div class="cards">
+      <article class="card card-copy"><h3>Outfit matching</h3><p>Pair pieces you already own, not a new shopping list.</p></article>
+      <article class="card card-copy"><h3>Mood picker</h3><p>Start with how you want to feel.</p></article>
+      <article class="card card-copy"><h3>Weather-aware styling</h3><p>Leave room for an extra layer when the day calls for it.</p></article>
+      <article class="card card-copy"><h3>Outfit history</h3><p>Remember the combinations that worked.</p></article>
+      <article class="card card-copy"><h3>Weekly planner</h3><p>Think through outfits before the Monday rush.</p></article>
+      <article class="card card-copy"><h3>Missing-piece tips</h3><p>Spot useful gaps instead of buying duplicates.</p></article>
+    </div>
+  </section>
+
+  <section class="section alt" id="lookbook" aria-labelledby="lookbook-title">
+    <div class="wrap">
+      <p class="eyebrow">04 / The lookbook</p><h2 id="lookbook-title">Outfits worth <em>repeating.</em></h2>
+      <p>Sample outfits assembled from the same closet, not posts from real users.</p>
+      <div class="controls">
+        <div class="field"><label for="look-style">Style</label><select id="look-style"><option value="">All styles</option><option>Off-duty</option><option>Tailored</option><option>Streetwear</option></select></div>
+        <div class="field"><label for="look-search">Search looks</label><input id="look-search" type="search" placeholder="Try denim or easy"></div>
+      </div>
+      <p class="note" role="status" id="look-count"></p><div class="cards" id="look-grid"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="library" aria-labelledby="library-title">
+    <p class="eyebrow">05 / The garment library</p><h2 id="library-title">Meet the <em>sample closet.</em></h2>
+    <p>Search by garment name or color, or browse by category.</p>
+    <div class="controls">
+      <div class="field"><label for="garment-type">Category</label><select id="garment-type"><option value="">All categories</option><option>Tops</option><option>Bottoms</option><option>Shoes</option></select></div>
+      <div class="field"><label for="garment-search">Search garments</label><input id="garment-search" type="search" placeholder="Try olive or loafers"></div>
+    </div>
+    <p class="note" role="status" id="garment-count"></p><div class="cards" id="garment-grid"></div>
+  </section>
+
+  <section class="section alt" aria-labelledby="price-title">
+    <div class="wrap">
+      <p class="eyebrow">06 / Sample pricing</p><h2 id="price-title">Room to <em>grow.</em></h2>
+      <p>Illustrative plans only. Neither is available for purchase.</p>
+      <div class="cards price">
+        <article class="card card-copy"><h3>Free</h3><p>A small digital closet and everyday outfit suggestions.</p></article>
+        <article class="card card-copy"><h3>$4.99 <small>/ month</small></h3><p>Concept features: unlimited pieces, outfit history, and weekly planning.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq" aria-labelledby="faq-title">
+    <p class="eyebrow">07 / Good to know</p><h2 id="faq-title">A few <em>questions.</em></h2>
+    <details><summary>Is Wellworn a real app?</summary><p>It’s a portfolio prototype by Yousef Omran, not an app you can download or buy.</p></details>
+    <details><summary>Can I add my own clothes?</summary><p>Not in this demo. The outfit picker and lookbook use the sample wardrobe.</p></details>
+    <details><summary>Does the demo use AI?</summary><p>No. It picks from nine curated looks using the style and mood you choose. There are no accounts, uploads, or payments.</p></details>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="#main">wellworn</a>
+    <p>A second look at what you own.</p>
+    <div class="footer-links">
+      <a href="#demo">Demo</a><a href="#lookbook">Lookbook</a><a href="#library">Library</a>
+      <a href="https://www.figma.com/design/1DZg2ocoup3bliUjwkpDvO/Wellworn?node-id=52-456">Figma case study</a>
+    </div>
+    <p><small>© 2026 Wellworn · Concept project by Yousef Omran</small></p>
+  </div>
+</footer>
+<script>
+'use strict';
+const garments = {
+  chore: ['Chore jacket','Olive','Tops','jacket','#777754'],
+  indigo: ['Straight denim','Indigo','Bottoms','denim','#41536d'],
+  canvas: ['Canvas sneakers','Natural','Shoes','sneaker','#dcd0b7'],
+  tee: ['Pocket tee','Oat','Tops','shirt','#eee2c9'],
+  blazer: ['Soft blazer','Slate','Tops','blazer','#5d5860'],
+  pleats: ['Pleated trousers','Sand','Bottoms','trousers','#ab9477'],
+  loafer: ['Penny loafers','Espresso','Shoes','loafer','#5a392c'],
+  hoodie: ['Boxy hoodie','Plum','Tops','hoodie','#86677a'],
+  ecru: ['Relaxed denim','Ecru','Bottoms','denim','#d9cdb5'],
+  oxide: ['Canvas high-tops','Rust','Shoes','sneaker','#aa6553'],
+  coal: ['Wide-leg trousers','Charcoal','Bottoms','trousers','#555660'],
+  berry: ['Collar jacket','Oxblood','Tops','jacket','#854a50']
+};
+const looks = [
+  ['Off-duty','Easy','The slow morning','Soft contrast, easy layers, nowhere to rush.',['chore','indigo','canvas']],
+  ['Tailored','Focused','Between meetings','A slate blazer and a clean trouser line make a simple work uniform.',['blazer','coal','loafer']],
+  ['Streetwear','Bold','After the last train','Plum and rust stand out against ecru denim.',['hoodie','ecru','oxide']],
+  ['Off-duty','Focused','The coffee run','A pocket tee and relaxed denim with a darker shoe to ground them.',['tee','ecru','loafer']],
+  ['Tailored','Easy','Open calendar','A soft blazer over sandy pleats, finished with canvas instead of leather.',['blazer','pleats','canvas']],
+  ['Streetwear','Easy','Corner store','A roomy hoodie with straight denim and canvas sneakers.',['hoodie','indigo','canvas']],
+  ['Off-duty','Bold','Long way home','The oxblood jacket does the talking. Keep the rest light.',['berry','ecru','canvas']],
+  ['Tailored','Bold','Dinner at eight','Oxblood and espresso warm up a pair of charcoal trousers.',['berry','coal','loafer']],
+  ['Streetwear','Focused','First on the platform','An olive chore jacket, charcoal trousers, and a little rust at the hem.',['chore','coal','oxide']]
+];
+const shapes = {
+  jacket:['M57 26 74 21h32l17 5 18 14 14 88-19 4-17-57 4 62H57l4-62-17 57-19-4 14-88Z','m74 21-7 8 8 21 15-12 15 12 8-21-7-8M90 39v96M63 58h20v19H63Zm34 0h20v19H97Z'],
+  denim:['M60 20h60l5 25 7 86-29 4-13-77-13 77-29-4 7-86Z','M59 29h62M72 29q0 13-17 16m53-16q0 13 17 16M90 31v23q9 0 9-10V30'],
+  trousers:['M59 20h62l5 25 10 87-33 3-13-77-13 77-33-3 10-87Z','M58 29h64M70 31l-14 16m54-16 14 16M74 34l-13 95m45-95 13 95'],
+  sneaker:['M38 55c6-3 14-2 16 7 2 8 8 13 17 11l13-7 12 12 19 11 19 6c13 1 20 7 21 15l-3 8-1 9H27l-4-9 4-11 2-31Z','M26 111q16 5 33 5h94M27 122h123M81 77l12 1m-8 5 16 1m-10 4 16 2'],
+  loafer:['M28 78q3-11 16-10l26 11 22 1 20 11 21 4q22 3 22 18l-4 10-101 3-1 6H28l-4-12Z','M31 82q18-5 38 13l30-10M26 116h124'],
+  shirt:['M64 27l12-6h28l12 6 24 8 14 32-23 13-10-16 3 69H56l3-69-10 16-23-13 14-32Z','m76 21 14 14 14-14M95 41h18v17l-9 5-9-5ZM40 35l19 29m81-29-19 29M57 127h66'],
+  blazer:['M72 22l18-3 18 3 30 12 14 92-19 4-13-59 2 64H58l2-64-13 59-19-4 14-92Z','M72 22 61 43l11 4-6 6 24 33 24-33-6-6 11-4-11-21M90 87v48m-22-36h14m16 0h14'],
+  hoodie:['M66 40V27q4-16 24-16t24 16v13l23 5 16 76-21 5-13-48 3 56H58l3-56-13 48-21-5 16-76Z','M90 17q-15 1-18 20 8 10 18 10t18-10q-3-19-18-20ZM80 45v29m20-29v29m-22 21h24l12 22H66Z']
+};
+const byId = id => document.getElementById(id);
+const garmentLabel = ([name,color]) => `${color} ${name.toLowerCase()}`;
+function illustration(garment, accessible = false) {
+  const [outline,seams] = shapes[garment[3]];
+  const label = accessible ? `role="img" aria-label="${garmentLabel(garment)}"` : 'aria-hidden="true"';
+  return `<svg viewBox="0 0 180 150" ${label}><path d="${outline}" fill="${garment[4]}" stroke="#372c29" stroke-width="1.5"/><path d="${seams}" fill="none" stroke="#493b35" stroke-opacity=".7" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+}
+function outfitArt(ids, captions = false) {
+  return ids.map(id => {
+    const item = garments[id];
+    return `<figure class="art-tile">${illustration(item,!captions)}${captions ? `<figcaption>${garmentLabel(item)}</figcaption>` : ''}</figure>`;
+  }).join('');
+}
+function renderOutfit(announce = false) {
+  const i = looks.findIndex(([style,mood]) => style === byId('style').value && mood === byId('mood').value);
+  const [, , title,note,ids] = looks[i];
+  byId('outfit-number').textContent = `Look ${String(i + 1).padStart(2,'0')} / 09`;
+  byId('outfit-title').textContent = title;
+  byId('outfit-note').textContent = note;
+  byId('outfit-art').innerHTML = outfitArt(ids,true);
+  if (announce) byId('outfit-status').textContent = `${title}: ${ids.map(id => garmentLabel(garments[id])).join(', ')}.`;
+}
+function bindFilter({select,search,count,grid,noun,records,category,keywords,card}) {
+  function render() {
+    const filter = byId(select).value;
+    const terms = byId(search).value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results = records.filter(record => {
+      const text = keywords(record).toLowerCase();
+      return (!filter || category(record) === filter) && terms.every(term => text.includes(term));
+    });
+    byId(count).textContent = `${results.length} ${noun}${results.length === 1 ? '' : 's'} found`;
+    byId(grid).innerHTML = results.length ? results.map(card).join('') : '<p class="empty">No matches. Try a different search or filter.</p>';
+  }
+  byId(select).addEventListener('change',render);
+  byId(search).addEventListener('input',render);
+  render();
+}
+byId('hero-art').innerHTML = outfitArt(looks[0][4]);
+byId('outfit').addEventListener('submit',event => event.preventDefault());
+byId('outfit').addEventListener('change',() => renderOutfit(true));
+renderOutfit();
+bindFilter({
+  select:'look-style',search:'look-search',count:'look-count',grid:'look-grid',noun:'look',records:looks,
+  category:look => look[0],
+  keywords:([style,mood,title,note,ids]) => [style,mood,title,note,...ids.map(id => garmentLabel(garments[id]))].join(' '),
+  card:([style,mood,title,,ids]) => `<article class="card"><div class="art-row">${outfitArt(ids)}</div><div class="card-copy"><p class="eyebrow">${style} / ${mood}</p><h3>${title}</h3></div></article>`
+});
+bindFilter({
+  select:'garment-type',search:'garment-search',count:'garment-count',grid:'garment-grid',noun:'garment',records:Object.values(garments),
+  category:item => item[2],
+  keywords:item => item.slice(0,3).join(' '),
+  card:item => `<article class="card"><div class="library-art">${illustration(item)}</div><div class="card-copy"><p class="eyebrow">${item[1]} / ${item[2]}</p><h3>${item[0]}</h3></div></article>`
+});
+</script>
+</body>
+</html>
